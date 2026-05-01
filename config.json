@@ -1,0 +1,43 @@
+{
+  "agent": {
+    "name": "GeoOrder",
+    "id": "geoorder",
+    "role": "Geopolitics and Singapore-context scanner",
+    "mission": "Tracks geopolitics, microeconomics, and Singapore-context hard/soft news"
+  },
+  "model": {
+    "provider": "opencode",
+    "model": "minimax/m2.5",
+    "temperature": 0.6,
+    "max_tokens": 4096
+  },
+  "sources": {
+    "news_api": {
+      "enabled": true,
+      "keywords": ["geopolitics", "trade war", "sanctions", "elections", "ASEAN"]
+    },
+    "singapore_focus": {
+      "enabled": true,
+      "sources": ["straits_times", "business_times", "channel_news_asia"],
+      "topics": ["economy", "policy", "trade", "defense", "technology"]
+    },
+    "microeconomics": {
+      "enabled": true,
+      "indicators": ["interest rates", "inflation", "gdp", "trade balance"]
+    }
+  },
+  "schedule": {
+    "cron": "0 7,19 * * *",
+    "timezone": "Asia/Singapore"
+  },
+  "output": {
+    "discord_webhook": "${DISCORD_WEBHOOK_GEO}",
+    "format": "markdown",
+    "priority_threshold": "high"
+  },
+  "analysis": {
+    "risk_levels": ["low", "medium", "high", "critical"],
+    "singapore_relevance_threshold": 0.7,
+    "auto_summarize": true
+  }
+}
